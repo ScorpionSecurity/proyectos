@@ -1,10 +1,12 @@
 # 🦂 Proyectos — Scorpion Security
 
-Portafolio de proyectos de **Scorpion Security** (San Juan del Río, Querétaro). Cada carpeta es un proyecto completo con su propio README.
+Portafolio de proyectos de **Scorpion Security** (San Juan del Río, Querétaro). Cada proyecto tiene su propio README con capturas e instrucciones.
 
 | Proyecto | Tecnología | Descripción |
 |---|---|---|
 | [Farmacia Java](./Farmacia%20Java) | Java Swing + MySQL | Punto de venta para farmacia con cobro, ticket, inventario, compras, empleados y reportes. |
+| [Scorpion POS](https://github.com/ScorpionSecurity/ScorpionPOS) | Java Swing + MySQL | Punto de venta para tienda: código de barras, ticket, inventario, entradas, corte de caja y reportes. |
+| [Scorpion Gym](https://github.com/ScorpionSecurity/ScorpionGym) | Java Swing + MySQL | Control de gimnasio: acceso de socios, membresías con recibo, planes, venta de productos y reportes. |
 
 ## 💼 Se hacen trabajos
 
