@@ -7,6 +7,7 @@ Portafolio de proyectos de **Scorpion Security** (San Juan del Río, Querétaro)
 | [Farmacia Java](./Farmacia%20Java) | Java Swing + MySQL | Punto de venta para farmacia con cobro, ticket, inventario, compras, empleados y reportes. |
 | [Scorpion POS](https://github.com/ScorpionSecurity/ScorpionPOS) | Java Swing + MySQL | Punto de venta para tienda: código de barras, ticket, inventario, entradas, corte de caja y reportes. |
 | [Scorpion Gym](https://github.com/ScorpionSecurity/ScorpionGym) | Java Swing + MySQL | Control de gimnasio: acceso de socios, membresías con recibo, planes, venta de productos y reportes. |
+| [Curso ESP32 con Pantalla 2.4"](./Curso%20ESP32%20con%20Pantalla%202.4%20Pulgadas%20-%20Placa%20ESP32-2432S024R) | ESP32 + Arduino IDE | Curso gratis de 18 lecciones: interfaz táctil, sensores, microSD, WiFi, MQTT y Node-RED, con código y presentaciones. |
 
 ## 💼 Se hacen trabajos
 
