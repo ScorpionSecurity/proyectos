@@ -9,3 +9,8 @@ Thumbs.db
 desktop.ini
 .DS_Store
 ~$*
+
+# Arduino
+*.bin
+*.elf
+*.map
