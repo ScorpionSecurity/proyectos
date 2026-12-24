@@ -5,14 +5,18 @@
   Escribe tu red WiFi y las coordenadas de tu ciudad. No subas tu clave a GitHub.
 */
 #include <HTTPClient.h>
+#include <WiFiClientSecure.h>
 #include <ArduinoJson.h>
 #include "Red40.h"
 
-const char *WIFI_RED   = "TU_RED_WIFI";
-const char *WIFI_CLAVE = "TU_CLAVE";
+const char *WIFI_RED   = "Scorpion Security";
+const char *WIFI_CLAVE = "ScorpionSecurity#1";
 const char *CIUDAD  = "San Juan del Rio";
-const char *LATITUD = "20.39", *LONGITUD = "-99.99";
+//const char *LATITUD = "20.39", *LONGITUD = "-99.99";
+const char *LATITUD = "20.3889", *LONGITUD = "-99.9961";
+
 const uint32_t CADA_MS = 15 * 60 * 1000UL;   // Actualiza cada 15 minutos
+const uint32_t ESPERA_BOTON_MS = 10000;      // Tiempo minimo entre consultas con el boton
 
 Pantalla40 tft;
 const Boton ACTUALIZAR = {320, 270, 150, 42, "Actualizar", C_VERDE};
@@ -70,12 +74,15 @@ void actualizar() {
   textoEn(tft, "Consultando...", 0, 120, 480, 40, C_SUAVE, C_FONDO);
 
   String url = String("https://api.open-meteo.com/v1/forecast?latitude=") + LATITUD +
-               "&longitude=" + LONGITUD +
-               "&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m" +
-               "&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1";
+             "&longitude=" + LONGITUD +
+             "&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m" +
+             "&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1";
+  WiFiClientSecure cliente;  // Debe declararse antes que http
+  cliente.setInsecure();     // Sin validar certificado: aceptable para datos publicos
   HTTPClient http;
-  http.begin(url);           // Sin validar certificado: aceptable para datos publicos
+  http.begin(cliente, url);
   int codigo = http.GET();
+  if (codigo != 200) Serial.printf("Error HTTP %d: %s\n", codigo, http.errorToString(codigo).c_str());
   JsonDocument json;
   bool ok = codigo == 200 && !deserializeJson(json, http.getString());
   http.end();
@@ -109,8 +116,19 @@ void actualizar() {
   tft.drawString("Datos: Open-Meteo.com", 14, 292);
 }
 
+// Confirma que el dedo sigue sobre el boton, para descartar toques falsos por ruido
+bool toqueConfirmado() {
+  for (int i = 0; i < 3; i++) {
+    delay(15);
+    int32_t x, y;
+    if (!tft.getTouch(&x, &y) || !ACTUALIZAR.contiene(x, y)) return false;
+  }
+  return true;
+}
+
 void setup() {
   iniciarTodo(tft);
+  Serial.printf("Motivo del arranque: %d (1 = encendido normal)\n", (int)esp_reset_reason());
   conectarWiFi(tft, WIFI_RED, WIFI_CLAVE);
   actualizar();
 }
@@ -118,6 +136,21 @@ void setup() {
 void loop() {
   int32_t x, y;
   bool tocado = toqueNuevo(tft, x, y) && ACTUALIZAR.contiene(x, y);
-  if (revisarCalibracion(tft) || tocado || millis() - ultima >= CADA_MS) actualizar();
+  if (tocado && !toqueConfirmado()) {
+    Serial.printf("Toque falso ignorado (%d, %d)\n", (int)x, (int)y);
+    tocado = false;
+  }
+  if (tocado && millis() - ultima < ESPERA_BOTON_MS) tocado = false;
+
+  if (revisarCalibracion(tft)) {
+    Serial.println("Consulta por: calibracion (BOOT)");
+    actualizar();
+  } else if (tocado) {
+    Serial.println("Consulta por: boton Actualizar");
+    actualizar();
+  } else if (millis() - ultima >= CADA_MS) {
+    Serial.println("Consulta por: pasaron 15 minutos");
+    actualizar();
+  }
   delay(10);
 }
