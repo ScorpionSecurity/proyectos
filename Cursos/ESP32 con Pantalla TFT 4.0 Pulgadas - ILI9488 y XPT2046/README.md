@@ -35,11 +35,26 @@ El punto de partida fue una pantalla roja de 4.0" con 14 pines y un ESP32 normal
 
 Los 23 programas compilan sin errores con el núcleo esp32 4.0.0 y se ejecutaron en un simulador con la misma librería gráfica. De ahí salen las capturas; los datos de sensores, redes y clima que muestran son de ejemplo. Falta documentar la prueba en la pantalla física.
 
+## Estructura
+
+```
+├── README.md                Explicación general
+├── Presentacion.pdf         Presentación de 16 diapositivas
+├── actualizar_config.bat    Copia los ajustes de pantalla a todos los programas
+├── docs/                    Diagrama de conexiones y capturas
+├── 01 a 03                  Primeros pasos
+├── 04 a 09                  Interfaz táctil
+├── 10 a 15                  Sensores y control
+├── 16 a 20                  WiFi e IoT
+└── 21 a 23                  Juegos
+```
+
 ## Cómo está organizado el código
 
 | Archivo | Para qué sirve | Programas |
 |---|---|---|
 | `NN_Nombre.ino` | El programa. Al inicio explica qué hace y su cableado extra | Todos |
+| `README.md` | Descripción, conexiones, instrucciones y retos del programa | Todos |
 | `Pantalla40.h` | Pines, configuración de la pantalla y calibración del touch | Todos |
 | `Interfaz40.h` | Colores, botones, encabezado y detección de toques | 04 al 23 |
 | `Red40.h` | Conexión a WiFi con avisos en pantalla | 17 al 20 |
@@ -144,53 +159,55 @@ En los programas 02 al 23, el botón **BOOT** repite la calibración. Púlsalo c
 
 ## Programas
 
+Cada programa tiene su propio README con descripción, conexiones, instrucciones y retos.
+
 ### Primeros pasos
 
-| # | Programa | Qué hace | Qué aprendes | Vista previa |
+| # | Programa y nivel | Qué hace | Qué aprendes | Vista previa |
 |---|---|---|---|---|
-| 01 | [Prueba de pantalla](01_Prueba_Pantalla) | Muestra colores y lecturas crudas del touch | Comprobar el cableado | <img src="docs/capturas/01_Prueba_Pantalla.png" alt="Prueba de pantalla" width="150"> |
-| 02 | [Calibrar y dibujar](02_Touch_Dibujar) | Calibra el touch y dibuja con 7 colores | Calibración y memoria permanente | <img src="docs/capturas/02_Touch_Dibujar.png" alt="Calibrar y dibujar" width="150"> |
-| 03 | [Botones](03_Botones_Touch) | Prende un LED y cambia el brillo | Botones y luz de fondo con PWM | <img src="docs/capturas/03_Botones_Touch.png" alt="Botones" width="150"> |
+| 01 | [Prueba de pantalla](01_Prueba_Pantalla)<br>Principiante | Muestra colores y lecturas crudas del touch | Comprobar el cableado | <img src="docs/capturas/01_Prueba_Pantalla.png" alt="Prueba de pantalla" width="150"> |
+| 02 | [Calibrar y dibujar](02_Touch_Dibujar)<br>Principiante | Calibra el touch y dibuja con 7 colores | Calibración y memoria permanente | <img src="docs/capturas/02_Touch_Dibujar.png" alt="Calibrar y dibujar" width="150"> |
+| 03 | [Botones](03_Botones_Touch)<br>Principiante | Prende un LED y cambia el brillo | Botones y luz de fondo con PWM | <img src="docs/capturas/03_Botones_Touch.png" alt="Botones" width="150"> |
 
 ### Interfaz táctil
 
-| # | Programa | Qué hace | Qué aprendes | Vista previa |
+| # | Programa y nivel | Qué hace | Qué aprendes | Vista previa |
 |---|---|---|---|---|
-| 04 | [Menú con pantallas](04_Menu_Pantallas) | Cuatro pantallas y botón para volver | Navegar entre pantallas | <img src="docs/capturas/04_Menu_Pantallas.png" alt="Menú con pantallas" width="150"> |
-| 05 | [Mezclador RGB](05_Mezclador_RGB) | Tres barras para formar un color | Barras deslizables y PWM | <img src="docs/capturas/05_Mezclador_RGB.png" alt="Mezclador RGB" width="150"> |
-| 06 | [Calculadora](06_Calculadora) | Operaciones, porcentaje y signo | Matriz de botones y textos | <img src="docs/capturas/06_Calculadora.png" alt="Calculadora" width="150"> |
-| 07 | [Cronómetro y temporizador](07_Cronometro_Temporizador) | Cuenta hacia arriba o hacia abajo | Medir tiempo con `millis()` | <img src="docs/capturas/07_Cronometro_Temporizador.png" alt="Cronómetro y temporizador" width="150"> |
-| 08 | [Teclado con PIN](08_Teclado_PIN) | Activa una salida con el PIN correcto | Validar datos y bloquear por errores | <img src="docs/capturas/08_Teclado_PIN.png" alt="Teclado con PIN" width="150"> |
-| 09 | [Teclado QWERTY](09_Teclado_QWERTY) | Escribe texto y lo manda al monitor serie | Captura de texto | <img src="docs/capturas/09_Teclado_QWERTY.png" alt="Teclado QWERTY" width="150"> |
+| 04 | [Menú con pantallas](04_Menu_Pantallas)<br>Intermedio | Cuatro pantallas y botón para volver | Navegar entre pantallas | <img src="docs/capturas/04_Menu_Pantallas.png" alt="Menú con pantallas" width="150"> |
+| 05 | [Mezclador RGB](05_Mezclador_RGB)<br>Intermedio | Tres barras para formar un color | Barras deslizables y PWM | <img src="docs/capturas/05_Mezclador_RGB.png" alt="Mezclador RGB" width="150"> |
+| 06 | [Calculadora](06_Calculadora)<br>Intermedio | Operaciones, porcentaje y signo | Matriz de botones y textos | <img src="docs/capturas/06_Calculadora.png" alt="Calculadora" width="150"> |
+| 07 | [Cronómetro y temporizador](07_Cronometro_Temporizador)<br>Intermedio | Cuenta hacia arriba o hacia abajo | Medir tiempo con `millis()` | <img src="docs/capturas/07_Cronometro_Temporizador.png" alt="Cronómetro y temporizador" width="150"> |
+| 08 | [Teclado con PIN](08_Teclado_PIN)<br>Intermedio | Activa una salida con el PIN correcto | Validar datos y bloquear por errores | <img src="docs/capturas/08_Teclado_PIN.png" alt="Teclado con PIN" width="150"> |
+| 09 | [Teclado QWERTY](09_Teclado_QWERTY)<br>Intermedio | Escribe texto y lo manda al monitor serie | Captura de texto | <img src="docs/capturas/09_Teclado_QWERTY.png" alt="Teclado QWERTY" width="150"> |
 
 ### Sensores y control
 
-| # | Programa | Qué hace | Qué aprendes | Vista previa |
+| # | Programa y nivel | Qué hace | Qué aprendes | Vista previa |
 |---|---|---|---|---|
-| 10 | [Medidor de aguja](10_Medidor_Analogico) | Muestra una lectura analógica de 0 a 3.3 V | ADC, filtro y sprites | <img src="docs/capturas/10_Medidor_Analogico.png" alt="Medidor de aguja" width="150"> |
-| 11 | [Gráfica en tiempo real](11_Grafica_Tiempo_Real) | Grafica la señal con pausa y velocidad | Arreglos y gráficas | <img src="docs/capturas/11_Grafica_Tiempo_Real.png" alt="Gráfica en tiempo real" width="150"> |
-| 12 | [Temperatura y humedad](12_Termometro_DHT22) | Lee un DHT22 y guarda mínima y máxima | Lectura de sensores y errores | <img src="docs/capturas/12_Termometro_DHT22.png" alt="Temperatura y humedad" width="150"> |
-| 13 | [Panel de relevadores](13_Panel_Relevadores) | Controla 4 salidas con interruptores | Salidas activas en bajo | <img src="docs/capturas/13_Panel_Relevadores.png" alt="Panel de relevadores" width="150"> |
-| 14 | [Monitor del ESP32](14_Monitor_ESP32) | Chip, memoria y tiempo encendido | Información del sistema | <img src="docs/capturas/14_Monitor_ESP32.png" alt="Monitor del ESP32" width="150"> |
-| 15 | [Explorador de microSD](15_Explorador_microSD) | Abre imágenes y textos de la tarjeta | Archivos y un segundo bus SPI | <img src="docs/capturas/15_Explorador_microSD.png" alt="Explorador de microSD" width="150"> |
+| 10 | [Medidor de aguja](10_Medidor_Analogico)<br>Intermedio | Muestra una lectura analógica de 0 a 3.3 V | ADC, filtro y sprites | <img src="docs/capturas/10_Medidor_Analogico.png" alt="Medidor de aguja" width="150"> |
+| 11 | [Gráfica en tiempo real](11_Grafica_Tiempo_Real)<br>Intermedio | Grafica la señal con pausa y velocidad | Arreglos y gráficas | <img src="docs/capturas/11_Grafica_Tiempo_Real.png" alt="Gráfica en tiempo real" width="150"> |
+| 12 | [Temperatura y humedad](12_Termometro_DHT22)<br>Intermedio | Lee un DHT22 y guarda mínima y máxima | Lectura de sensores y errores | <img src="docs/capturas/12_Termometro_DHT22.png" alt="Temperatura y humedad" width="150"> |
+| 13 | [Panel de relevadores](13_Panel_Relevadores)<br>Intermedio | Controla 4 salidas con interruptores | Salidas activas en bajo | <img src="docs/capturas/13_Panel_Relevadores.png" alt="Panel de relevadores" width="150"> |
+| 14 | [Monitor del ESP32](14_Monitor_ESP32)<br>Principiante | Chip, memoria y tiempo encendido | Información del sistema | <img src="docs/capturas/14_Monitor_ESP32.png" alt="Monitor del ESP32" width="150"> |
+| 15 | [Explorador de microSD](15_Explorador_microSD)<br>Avanzado | Abre imágenes y textos de la tarjeta | Archivos y un segundo bus SPI | <img src="docs/capturas/15_Explorador_microSD.png" alt="Explorador de microSD" width="150"> |
 
 ### WiFi e IoT
 
-| # | Programa | Qué hace | Qué aprendes | Vista previa |
+| # | Programa y nivel | Qué hace | Qué aprendes | Vista previa |
 |---|---|---|---|---|
-| 16 | [Buscador de redes](16_Escaner_WiFi) | Lista redes, canal y señal | Escaneo WiFi | <img src="docs/capturas/16_Escaner_WiFi.png" alt="Buscador de redes" width="150"> |
-| 17 | [Reloj por internet](17_Reloj_NTP) | Hora y fecha exactas | NTP y zona horaria | <img src="docs/capturas/17_Reloj_NTP.png" alt="Reloj por internet" width="150"> |
-| 18 | [Estación del clima](18_Estacion_Clima) | Clima actual de tu ciudad | API web y JSON | <img src="docs/capturas/18_Estacion_Clima.png" alt="Estación del clima" width="150"> |
-| 19 | [Servidor web](19_Servidor_Web) | Manda mensajes y prende un LED desde el celular | Página web en el ESP32 | <img src="docs/capturas/19_Servidor_Web.png" alt="Servidor web" width="150"> |
-| 20 | [Panel MQTT](20_Panel_MQTT) | Tres botones y mensajes recibidos | Publicar y suscribirse | <img src="docs/capturas/20_Panel_MQTT.png" alt="Panel MQTT" width="150"> |
+| 16 | [Buscador de redes](16_Escaner_WiFi)<br>Intermedio | Lista redes, canal y señal | Escaneo WiFi | <img src="docs/capturas/16_Escaner_WiFi.png" alt="Buscador de redes" width="150"> |
+| 17 | [Reloj por internet](17_Reloj_NTP)<br>Avanzado | Hora y fecha exactas | NTP y zona horaria | <img src="docs/capturas/17_Reloj_NTP.png" alt="Reloj por internet" width="150"> |
+| 18 | [Estación del clima](18_Estacion_Clima)<br>Avanzado | Clima actual de tu ciudad | API web y JSON | <img src="docs/capturas/18_Estacion_Clima.png" alt="Estación del clima" width="150"> |
+| 19 | [Servidor web](19_Servidor_Web)<br>Avanzado | Manda mensajes y prende un LED desde el celular | Página web en el ESP32 | <img src="docs/capturas/19_Servidor_Web.png" alt="Servidor web" width="150"> |
+| 20 | [Panel MQTT](20_Panel_MQTT)<br>Avanzado | Tres botones y mensajes recibidos | Publicar y suscribirse | <img src="docs/capturas/20_Panel_MQTT.png" alt="Panel MQTT" width="150"> |
 
 ### Juegos
 
-| # | Programa | Qué hace | Qué aprendes | Vista previa |
+| # | Programa y nivel | Qué hace | Qué aprendes | Vista previa |
 |---|---|---|---|---|
-| 21 | [Gato](21_Juego_Gato) | Juega contra el ESP32 | Algoritmo minimax | <img src="docs/capturas/21_Juego_Gato.png" alt="Gato" width="150"> |
-| 22 | [Viborita](22_Juego_Viborita) | Flechas en pantalla y récord guardado | Lógica por pasos y `Preferences` | <img src="docs/capturas/22_Juego_Viborita.png" alt="Viborita" width="150"> |
-| 23 | [Rompebloques](23_Juego_Rompebloques) | Barra deslizable, vidas y niveles | Movimiento y colisiones | <img src="docs/capturas/23_Juego_Rompebloques.png" alt="Rompebloques" width="150"> |
+| 21 | [Gato](21_Juego_Gato)<br>Avanzado | Juega contra el ESP32 | Algoritmo minimax | <img src="docs/capturas/21_Juego_Gato.png" alt="Gato" width="150"> |
+| 22 | [Viborita](22_Juego_Viborita)<br>Avanzado | Flechas en pantalla y récord guardado | Lógica por pasos y `Preferences` | <img src="docs/capturas/22_Juego_Viborita.png" alt="Viborita" width="150"> |
+| 23 | [Rompebloques](23_Juego_Rompebloques)<br>Avanzado | Barra deslizable, vidas y niveles | Movimiento y colisiones | <img src="docs/capturas/23_Juego_Rompebloques.png" alt="Rompebloques" width="150"> |
 
 ## Ajustes
 
