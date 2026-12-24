@@ -10,6 +10,10 @@ Código de mis cursos y sistemas para negocios, hechos en San Juan del Río, Que
 
 18 lecciones y 2 proyectos finales con la placa ESP32-2432S024R: interfaz táctil, sensores, microSD, WiFi, servidor web, MQTT y Node-RED. Incluye código comentado, presentaciones y vistas previas.
 
+**[ESP32 con pantalla táctil TFT 4.0"](Cursos/ESP32%20con%20Pantalla%20TFT%204.0%20Pulgadas%20-%20ILI9488%20y%20XPT2046)**
+
+23 programas con pantalla ILI9488 y touch XPT2046: menús, sensores, relevadores, reloj, clima, servidor web, MQTT y juegos. Incluye diagrama de conexiones y presentación.
+
 [Ver todos los cursos y los que vienen](Cursos)
 
 <br clear="right">
